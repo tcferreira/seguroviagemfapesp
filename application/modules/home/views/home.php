@@ -1005,6 +1005,7 @@
                     <li><a href="#bepe-2026">BEPE 2026</a></li>
                     <li><a href="#seguradoras">Seguradoras</a></li>
                     <li><a href="#valores">Valores 2026</a></li>
+                    <?php if (!empty($custo_real)): ?><li><a href="#custo-real">Custo real</a></li><?php endif; ?>
                     <li><a href="#processo">Como Funciona</a></li>
                     <li><a href="#depoimentos">Depoimentos</a></li>
                     <li><a href="#faq">FAQ</a></li>
@@ -1355,6 +1356,43 @@
             </div>
         </div>
     </section>
+
+    <?php if (!empty($custo_real)): ?>
+    <!-- ================================================
+         CUSTO REAL (valores de apólices emitidas — config/custo_real.php)
+    ================================================ -->
+    <section class="section<?= $fundo() ?>" id="custo-real">
+        <div class="container">
+            <h2 class="section-title fade-up">Quanto custa o seguro na prática</h2>
+            <p class="section-desc fade-up">Valores reais de apólices emitidas por nós para bolsistas FAPESP, para você comparar com o teto de reembolso.</p>
+            <div class="valores-table-wrapper fade-up">
+                <table class="valores-table">
+                    <thead>
+                        <tr>
+                            <th>Destino</th>
+                            <th>Duração</th>
+                            <th>Cobertura médica</th>
+                            <th>Custo aproximado</th>
+                            <th>Dentro do teto FAPESP?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($custo_real['linhas'] as $linha): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($linha['destino']) ?></td>
+                            <td><?= htmlspecialchars($linha['duracao']) ?></td>
+                            <td><?= htmlspecialchars($linha['cobertura']) ?></td>
+                            <td class="valor"><?= htmlspecialchars($linha['custo']) ?></td>
+                            <td><?= !empty($linha['dentro_teto']) ? 'Sim' : 'Não' ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <p class="valores-fonte fade-up">Valores de referência de <?= htmlspecialchars($custo_real['referencia']) ?>. O preço final depende da idade, do destino e das datas. Fale com a gente para uma cotação exata.</p>
+        </div>
+    </section>
+    <?php endif; ?>
 
     <!-- ================================================
          S6 - PROCESSO EM 3 ETAPAS

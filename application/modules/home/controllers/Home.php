@@ -39,6 +39,14 @@ class Home extends MY_Controller
         $msg = isset($data['configs']['whatsapp_mensagem']) ? $data['configs']['whatsapp_mensagem'] : 'Olá, tenho uma bolsa FAPESP e preciso de orientação sobre o seguro viagem';
         $data['whatsapp_link'] = 'https://wa.me/' . preg_replace('/\D/', '', $whatsapp) . '?text=' . urlencode($msg);
 
+        // Custo real de apólices (C8): só aparece quando os valores forem preenchidos
+        $this->config->load('custo_real');
+        $linhas     = $this->config->item('custo_real_linhas');
+        $referencia = trim((string) $this->config->item('custo_real_referencia'));
+        $data['custo_real'] = (!empty($linhas) && $referencia !== '')
+            ? ['linhas' => $linhas, 'referencia' => $referencia]
+            : null;
+
         $data['jsonld'] = $this->jsonld($data['company'], $data['faq']);
 
         $this->load->helper(['banner', 'imagem']);
