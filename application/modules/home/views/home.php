@@ -1278,6 +1278,18 @@
     </section>
 
     <!-- ================================================
+         SEGURO SAÚDE OU SEGURO VIAGEM
+    ================================================ -->
+    <section class="section<?= $fundo() ?>" id="seguro-saude-ou-seguro-viagem">
+        <div class="container">
+            <h2 class="section-title fade-up">Seguro Saúde ou Seguro Viagem: qual a FAPESP aceita?</h2>
+            <div class="texto-secao fade-up">
+                <p>Nas normas e tabelas, a FAPESP usa o termo ‘Seguro Saúde’. Na prática, o produto que atende a exigência é o seguro viagem internacional, que inclui despesas médicas, hospitalares e odontológicas, além de repatriação sanitária e funerária. Um plano de saúde brasileiro comum não atende, porque não cobre o exterior nem a repatriação.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================
          S4 - POR QUE O CARTÃO NÃO SERVE
     ================================================ -->
     <section class="section<?= $fundo() ?>" id="cartao">

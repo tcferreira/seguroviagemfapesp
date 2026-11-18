@@ -36,3 +36,12 @@ UPDATE app_configuracoes
 
 UPDATE app_configuracoes SET valor = 'Desde 2011' WHERE chave = 'hero_selo_2';
 UPDATE app_configuracoes SET valor = ''           WHERE chave = 'hero_selo_3';
+
+-- ---------------------------------------------------------------------
+-- C5 – FAQ "Qual a diferença entre Seguro Viagem e Seguro Saúde para a
+-- FAPESP?": remove a citação "(Resolução SUSEP 315/2014)" sem pôr outra
+-- norma no lugar. O restante da resposta fica igual.
+-- ---------------------------------------------------------------------
+UPDATE app_faq
+   SET resposta = REPLACE(resposta, ' (Resolução SUSEP 315/2014)', '')
+ WHERE pergunta = 'Qual a diferença entre Seguro Viagem e Seguro Saúde para a FAPESP?';
