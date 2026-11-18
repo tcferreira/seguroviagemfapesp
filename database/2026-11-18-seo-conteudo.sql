@@ -45,3 +45,32 @@ UPDATE app_configuracoes SET valor = ''           WHERE chave = 'hero_selo_3';
 UPDATE app_faq
    SET resposta = REPLACE(resposta, ' (Resolução SUSEP 315/2014)', '')
  WHERE pergunta = 'Qual a diferença entre Seguro Viagem e Seguro Saúde para a FAPESP?';
+
+-- ---------------------------------------------------------------------
+-- C6 – Texto da seção "O que a FAPESP Realmente Exige do Seu Seguro Viagem"
+--   (app_configuracoes.secao3_texto). Trocas pontuais, cada uma só se ainda
+--   não tiver sido aplicada.
+-- ---------------------------------------------------------------------
+-- 1) Fim do 1º parágrafo: SAGe
+UPDATE app_configuracoes
+   SET valor = REPLACE(valor,
+       'podem comprometer a liberação de outras parcelas da bolsa ou a prestação de contas.',
+       'podem comprometer a liberação de outras parcelas da bolsa ou a prestação de contas. O valor do seguro é solicitado e comprovado pelo SAGe, o sistema de gestão da FAPESP.')
+ WHERE chave = 'secao3_texto'
+   AND valor NOT LIKE '%comprovado pelo SAGe%';
+
+-- 2) Lista de modalidades: nome oficial do auxílio para Reunião Científica
+UPDATE app_configuracoes
+   SET valor = REPLACE(valor,
+       'e Reuniões Científicas têm exigências idênticas',
+       'e Reuniões Científicas (Auxílio Participação em Reunião Científica no Exterior) têm exigências idênticas')
+ WHERE chave = 'secao3_texto'
+   AND valor NOT LIKE '%Auxílio Participação em Reunião Científica no Exterior%';
+
+-- 3) Link para a seção nova "O que mudou na BEPE em 2026"
+UPDATE app_configuracoes
+   SET valor = REPLACE(valor,
+       'no valor máximo de reembolso. Contar com',
+       'no valor máximo de reembolso. <a href="#bepe-2026">Veja abaixo o que mudou na BEPE em 2026</a>. Contar com')
+ WHERE chave = 'secao3_texto'
+   AND valor NOT LIKE '%#bepe-2026%';
