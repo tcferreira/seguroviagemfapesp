@@ -1,6 +1,38 @@
 Options -Indexes
 
-RewriteEngine on
+RewriteEngine On
+
+# ------------------------------------------------------------------
+# Host canônico: https://seguroviagemfapesp.com/ (HTTPS, sem www, raiz)
+# Estas regras precisam ficar ANTES do front controller do CodeIgniter.
+# Os redirects de caminho vêm antes do de host para que qualquer combinação
+# (http/www + caminho antigo) chegue ao destino em um único salto.
+# ------------------------------------------------------------------
+
+# Validação de SSL (AutoSSL / Let's Encrypt) não pode ser redirecionada.
+RewriteRule ^\.well-known/ - [L]
+
+# URLs antigas/duplicadas da home -> raiz
+RewriteRule ^seguro-viagem-fapesp/?$ https://seguroviagemfapesp.com/ [R=301,L]
+RewriteRule ^home(/index)?/?$ https://seguroviagemfapesp.com/ [R=301,L,NC]
+
+# /index.php e /index.php/qualquer-coisa -> URL limpa
+RewriteCond %{THE_REQUEST} \s/index\.php[\s/?] [NC]
+RewriteRule ^index\.php/?(.*)$ https://seguroviagemfapesp.com/$1 [R=301,L]
+
+# http:// e www -> https sem www.
+# A 1ª condição limita a regra a este domínio (pastas de outros sites dentro
+# do docroot herdam este .htaccess).
+# Atrás de proxy/CDN (ex.: Cloudflare), troque "%{HTTPS} off" por
+#   RewriteCond %{HTTP:X-Forwarded-Proto} !https [OR]
+RewriteCond %{HTTP_HOST} ^(www\.)?seguroviagemfapesp\.com$ [NC]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://seguroviagemfapesp.com/$1 [R=301,L]
+
+# ------------------------------------------------------------------
+# Front controller do CodeIgniter
+# ------------------------------------------------------------------
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]
