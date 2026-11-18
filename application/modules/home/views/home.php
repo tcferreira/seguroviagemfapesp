@@ -638,6 +638,11 @@
             margin: 0 auto;
         }
         .valores-nota strong { color: var(--verde); }
+        .valores-fonte {
+            text-align: center;
+            font-size: 0.85rem;
+            margin: -8px 0 24px;
+        }
 
         /* =========================================
            S6 - PROCESSO 3 ETAPAS
@@ -1318,7 +1323,7 @@
     ================================================ -->
     <section class="section<?= $fundo() ?>" id="valores">
         <div class="container">
-            <h2 class="section-title fade-up">Tabela de Valores FAPESP 2026</h2>
+            <h2 class="section-title fade-up">Quanto a FAPESP paga de seguro saúde em 2026</h2>
             <p class="section-desc fade-up">Valores atualizados de reembolso do seguro viagem por modalidade de bolsa.</p>
 
             <?php if (!empty($valores)): ?>
@@ -1342,6 +1347,7 @@
                     </tbody>
                 </table>
             </div>
+            <p class="valores-fonte fade-up">Fonte: <a href="https://fapesp.br/2921" target="_blank" rel="noopener">tabela oficial da FAPESP</a>.</p>
             <?php endif; ?>
 
             <div class="valores-nota fade-up">
