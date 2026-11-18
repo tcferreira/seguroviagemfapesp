@@ -23,8 +23,8 @@ class MY_Controller extends MX_Controller
         if (!$this->company) {
             $this->company = (object)[
                 'fantasy_name' => 'Otripulante Seguro Viagem',
-                'meta_title' => 'Seguro Viagem FAPESP',
-                'meta_description' => '',
+                'meta_title' => 'Seguro Viagem FAPESP 2026 | Seguro Saúde BEPE e BPE',
+                'meta_description' => 'Seguro saúde exigido pela FAPESP para BEPE, BPE e Reunião Científica. Apólice com número do processo, valores 2026 e apoio na prestação de contas. Corretor SUSEP.',
                 'meta_keywords' => '',
                 'phone' => '',
                 'whatsapp' => '',
