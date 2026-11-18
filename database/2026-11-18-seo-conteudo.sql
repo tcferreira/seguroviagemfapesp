@@ -17,3 +17,22 @@ UPDATE si_company
    SET meta_title       = 'Seguro Viagem FAPESP 2026 | Seguro Saúde BEPE e BPE',
        meta_description = 'Seguro saúde exigido pela FAPESP para BEPE, BPE e Reunião Científica. Apólice com número do processo, valores 2026 e apoio na prestação de contas. Corretor SUSEP.'
  WHERE id = 1;
+
+-- ---------------------------------------------------------------------
+-- C2 – Subtítulo do topo e selos
+--   H1 continua "Seguro Viagem FAPESP" (título do banner).
+--   Selo 2: "+10 anos" -> "Desde 2011". Selo 3 ("100% aprovação") removido:
+--   selo vazio não é exibido.
+-- ---------------------------------------------------------------------
+UPDATE app_banners
+   SET subtitle = 'O seguro saúde exigido pela FAPESP para BEPE, BPE e Reuniões Científicas, com a apólice certa do embarque à prestação de contas.'
+ WHERE status = 1
+ ORDER BY order_by ASC, id ASC
+ LIMIT 1;
+
+UPDATE app_configuracoes
+   SET valor = 'O seguro saúde exigido pela FAPESP para BEPE, BPE e Reuniões Científicas, com a apólice certa do embarque à prestação de contas.'
+ WHERE chave = 'hero_subtitulo';
+
+UPDATE app_configuracoes SET valor = 'Desde 2011' WHERE chave = 'hero_selo_2';
+UPDATE app_configuracoes SET valor = ''           WHERE chave = 'hero_selo_3';

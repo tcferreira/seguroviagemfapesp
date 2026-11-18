@@ -955,7 +955,15 @@
     <!-- ================================================
          S1 - HERO
     ================================================ -->
-    <?php $alt_banner_principal = 'Bolsista FAPESP com seguro viagem para estudos no exterior'; ?>
+    <?php
+    $alt_banner_principal = 'Bolsista FAPESP com seguro viagem para estudos no exterior';
+    // Selos do topo (configurações hero_selo_*). Selo sem texto não é exibido.
+    $selos_hero = [
+        ['fa-shield-alt',     isset($configs['hero_selo_1']) ? $configs['hero_selo_1'] : 'Corretor SUSEP'],
+        ['fa-calendar-check', isset($configs['hero_selo_2']) ? $configs['hero_selo_2'] : 'Desde 2011'],
+        ['fa-check-circle',   isset($configs['hero_selo_3']) ? $configs['hero_selo_3'] : ''],
+    ];
+    ?>
     <section class="hero" id="hero">
         <div class="container">
             <?php if (!empty($banners) && count($banners) > 1): ?>
@@ -987,9 +995,9 @@
                                     </a>
                                 </div>
                                 <div class="hero-selos">
-                                    <div class="selo"><i class="fas fa-shield-alt"></i> <?= isset($configs['hero_selo_1']) ? htmlspecialchars($configs['hero_selo_1']) : 'Corretor SUSEP' ?></div>
-                                    <div class="selo"><i class="fas fa-calendar-check"></i> <?= isset($configs['hero_selo_2']) ? htmlspecialchars($configs['hero_selo_2']) : '+10 anos' ?></div>
-                                    <div class="selo"><i class="fas fa-check-circle"></i> <?= isset($configs['hero_selo_3']) ? htmlspecialchars($configs['hero_selo_3']) : '100% aprovação' ?></div>
+                                    <?php foreach ($selos_hero as $selo): if (trim($selo[1]) === '') continue; ?>
+                                    <div class="selo"><i class="fas <?= $selo[0] ?>"></i> <?= htmlspecialchars($selo[1]) ?></div>
+                                    <?php endforeach; ?>
                                 </div>
                             </div>
                         </div>
@@ -1017,7 +1025,7 @@
                             <?= $banner ? htmlspecialchars($banner->title) : (isset($configs['hero_titulo']) ? htmlspecialchars($configs['hero_titulo']) : 'Seguro Viagem FAPESP') ?>
                         </h1>
                         <p class="subtitle">
-                            <?= $banner ? nl2br(htmlspecialchars($banner->subtitle)) : (isset($configs['hero_subtitulo']) ? nl2br(htmlspecialchars($configs['hero_subtitulo'])) : 'Especialistas no seguro obrigatório para bolsistas FAPESP.<br>Sua apólice correta, do embarque à prestação de contas.') ?>
+                            <?= $banner ? nl2br(htmlspecialchars($banner->subtitle)) : (isset($configs['hero_subtitulo']) ? nl2br(htmlspecialchars($configs['hero_subtitulo'])) : 'O seguro saúde exigido pela FAPESP para BEPE, BPE e Reuniões Científicas, com a apólice certa do embarque à prestação de contas.') ?>
                         </p>
                         <div class="hero-buttons">
                             <a href="<?= $whatsapp_link ?>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
@@ -1028,9 +1036,9 @@
                             </a>
                         </div>
                         <div class="hero-selos">
-                            <div class="selo"><i class="fas fa-shield-alt"></i> <?= isset($configs['hero_selo_1']) ? htmlspecialchars($configs['hero_selo_1']) : 'Corretor SUSEP' ?></div>
-                            <div class="selo"><i class="fas fa-calendar-check"></i> <?= isset($configs['hero_selo_2']) ? htmlspecialchars($configs['hero_selo_2']) : '+10 anos' ?></div>
-                            <div class="selo"><i class="fas fa-check-circle"></i> <?= isset($configs['hero_selo_3']) ? htmlspecialchars($configs['hero_selo_3']) : '100% aprovação' ?></div>
+                            <?php foreach ($selos_hero as $selo): if (trim($selo[1]) === '') continue; ?>
+                            <div class="selo"><i class="fas <?= $selo[0] ?>"></i> <?= htmlspecialchars($selo[1]) ?></div>
+                            <?php endforeach; ?>
                         </div>
                     </div>
                 </div>
