@@ -518,6 +518,48 @@
         .requisitos-texto p { margin-bottom: 16px; }
 
         /* =========================================
+           SEÇÕES DE TEXTO (BEPE 2026, Seguro Saúde x Viagem)
+        ========================================= */
+        .texto-secao {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+        .texto-secao p { margin-bottom: 16px; }
+        .texto-secao strong { color: var(--azul-escuro); }
+        .texto-secao a,
+        .requisitos-texto a,
+        .valores-fonte a {
+            color: var(--azul-medio);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .lista-marcadores {
+            list-style: none;
+            margin: 0 0 20px;
+        }
+        .lista-marcadores li {
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 12px;
+        }
+        .lista-marcadores li::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 0.72em;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--verde);
+        }
+        .texto-secao .fonte {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        /* =========================================
            S4 - CARTÃO NÃO SERVE
         ========================================= */
         .cartao-grid {
@@ -955,6 +997,7 @@
                 </button>
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#requisitos">Requisitos</a></li>
+                    <li><a href="#bepe-2026">BEPE 2026</a></li>
                     <li><a href="#seguradoras">Seguradoras</a></li>
                     <li><a href="#valores">Valores 2026</a></li>
                     <li><a href="#processo">Como Funciona</a></li>
@@ -1092,7 +1135,12 @@
     <!-- ================================================
          S2 - NÚMEROS DE AUTORIDADE
     ================================================ -->
-    <section class="section" id="autoridade">
+    <?php
+    // Alterna fundo branco / cinza entre as seções na ordem em que aparecem
+    // (seções condicionais que não renderizam não quebram a alternância).
+    $fundo = function () { static $i = 0; return ($i++ % 2) ? ' section-alt' : ''; };
+    ?>
+    <section class="section<?= $fundo() ?>" id="autoridade">
         <div class="container">
             <h2 class="section-title fade-up"><?= isset($configs['pq_confiar']) ? htmlspecialchars($configs['pq_confiar']) : 'Por que confiar na nossa assessoria?' ?></h2>
             <p class="section-desc fade-up"><?= isset($configs['pq_confiar_texto']) ? htmlspecialchars($configs['pq_confiar_texto']) : 'Não somos um comparador automático. Somos corretores licenciados pela SUSEP que conhecem o SAGe, o SCBA e os editais da FAPESP por dentro.' ?></p>
@@ -1116,7 +1164,7 @@
          SEGURADORAS PARCEIRAS DOS BOLSISTAS
     ================================================ -->
     <?php if (!empty($seguradoras)): ?>
-    <section class="section section-alt" id="seguradoras">
+    <section class="section<?= $fundo() ?>" id="seguradoras">
         <div class="container">
             <h2 class="section-title fade-up">Seguradoras Parceiras dos Bolsistas</h2>
             <p class="section-desc fade-up">Trabalhamos com as principais seguradoras de viagem do Brasil para oferecer a melhor cobertura ao melhor custo dentro do limite FAPESP.</p>
@@ -1139,7 +1187,7 @@
     <!-- ================================================
          S3 - O QUE A FAPESP EXIGE
     ================================================ -->
-    <section class="section" id="requisitos">
+    <section class="section<?= $fundo() ?>" id="requisitos">
         <div class="container">
             <h2 class="section-title fade-up"><?= isset($configs['secao3_titulo']) ? htmlspecialchars($configs['secao3_titulo']) : 'O que a FAPESP Realmente Exige do Seu Seguro Viagem' ?></h2>
 
@@ -1211,9 +1259,28 @@
     </section>
 
     <!-- ================================================
+         O QUE MUDOU NA BEPE EM 2026
+    ================================================ -->
+    <section class="section<?= $fundo() ?>" id="bepe-2026">
+        <div class="container">
+            <h2 class="section-title fade-up">O que mudou na BEPE em 2026</h2>
+            <div class="texto-secao fade-up">
+                <p>Desde 1º de setembro de 2026, a FAPESP mudou as regras da Bolsa Estágio de Pesquisa no Exterior (BEPE):</p>
+                <ul class="lista-marcadores">
+                    <li><strong>Fluxo contínuo:</strong> só bolsistas de Doutorado Direto, Doutorado e Pós-Doutorado podem solicitar BEPE.</li>
+                    <li><strong>Duração:</strong> o padrão passou de 12 para 6 meses, prorrogáveis por mais 6 mediante solicitação e análise de mérito.</li>
+                    <li><strong>Iniciação Científica e Mestrado:</strong> passam a depender de chamadas específicas. Quem teve a bolsa aprovada até 31/08/2026 concorre em uma chamada própria. Para bolsas iniciadas a partir de 01/09/2026, a FAPESP prevê uma chamada no primeiro semestre de 2027.</li>
+                </ul>
+                <p><strong>O que isso muda no seu seguro:</strong> a apólice deve cobrir exatamente o período aprovado. Se a BEPE for prorrogada, o seguro precisa ser estendido (endosso) sem nenhum dia de intervalo entre as vigências, e o novo comprovante deve ser enviado à FAPESP. Nós cuidamos dessa extensão para você.</p>
+                <p class="fonte">Fonte: <a href="https://agencia.fapesp.br/59112" target="_blank" rel="noopener">Agência FAPESP, 02/09/2026</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================
          S4 - POR QUE O CARTÃO NÃO SERVE
     ================================================ -->
-    <section class="section section-alt" id="cartao">
+    <section class="section<?= $fundo() ?>" id="cartao">
         <div class="container">
             <h2 class="section-title fade-up"><?= isset($configs['secao4_titulo']) ? htmlspecialchars($configs['secao4_titulo']) : 'Por que o Seguro do Cartão de Crédito NÃO Serve para a FAPESP' ?></h2>
             <p class="section-desc fade-up">Muitos bolsistas acreditam que o seguro do cartão é suficiente. Entenda por que a FAPESP não aceita:</p>
@@ -1242,7 +1309,7 @@
     <!-- ================================================
          S5 - TABELA DE VALORES
     ================================================ -->
-    <section class="section" id="valores">
+    <section class="section<?= $fundo() ?>" id="valores">
         <div class="container">
             <h2 class="section-title fade-up">Tabela de Valores FAPESP 2026</h2>
             <p class="section-desc fade-up">Valores atualizados de reembolso do seguro viagem por modalidade de bolsa.</p>
@@ -1279,7 +1346,7 @@
     <!-- ================================================
          S6 - PROCESSO EM 3 ETAPAS
     ================================================ -->
-    <section class="section section-alt" id="processo">
+    <section class="section<?= $fundo() ?>" id="processo">
         <div class="container">
             <h2 class="section-title fade-up"><?= isset($configs['secao6_titulo']) ? htmlspecialchars($configs['secao6_titulo']) : 'Nosso Processo em 3 Etapas' ?></h2>
             <p class="section-desc fade-up">Quando você passa mal em Amsterdã às 2h da manhã, você não quer falar com um robô. Você quer falar com alguém que resolve.</p>
@@ -1308,7 +1375,7 @@
          S7 - DEPOIMENTOS
     ================================================ -->
     <?php if (!empty($depoimentos)): ?>
-    <section class="section" id="depoimentos">
+    <section class="section<?= $fundo() ?>" id="depoimentos">
         <div class="container">
             <h2 class="section-title fade-up">O que dizem os bolsistas que confiam em nós</h2>
             <p class="section-desc fade-up">Depoimentos reais de pesquisadores que tiveram suas prestações de contas aprovadas de primeira.</p>
@@ -1344,7 +1411,7 @@
          S8 - FAQ
     ================================================ -->
     <?php if (!empty($faq)): ?>
-    <section class="section section-alt" id="faq">
+    <section class="section<?= $fundo() ?>" id="faq">
         <div class="container">
             <h2 class="section-title fade-up">Dúvidas Frequentes dos Bolsistas</h2>
             <p class="section-desc fade-up">Respostas para as perguntas mais comuns sobre o seguro viagem obrigatório da FAPESP.</p>
