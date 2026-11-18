@@ -36,6 +36,11 @@ defined('DS')        or define('DS', DIRECTORY_SEPARATOR);
 // sitemap. Fixa de propósito: nunca deve variar com o host do acesso.
 defined('SITE_URL_CANONICA') or define('SITE_URL_CANONICA', 'https://seguroviagemfapesp.com/');
 
+// Data da última atualização de conteúdo (AAAA-MM-DD). Fonte única para o
+// <lastmod> do sitemap, o dateModified do JSON-LD e o "Atualizado em" visível.
+// Atualize a cada deploy de conteúdo.
+defined('SITE_DATA_ATUALIZACAO') or define('SITE_DATA_ATUALIZACAO', '2026-11-18');
+
 if (!defined('PATH_TO_MODEL')) {
     define('PATH_TO_MODEL', realpath(dirname(FCPATH) . '/admin/modules') ? realpath(dirname(FCPATH) . '/admin/modules') . DS : dirname(FCPATH) . DS . 'admin' . DS . 'modules' . DS);
 }

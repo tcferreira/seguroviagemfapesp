@@ -43,6 +43,30 @@ class Home extends MY_Controller
     }
 
     /**
+     * /sitemap.xml — uma única URL (a home canônica), com lastmod igual à data
+     * de atualização do conteúdo (SITE_DATA_ATUALIZACAO).
+     */
+    public function sitemap()
+    {
+        // Só responde pela URL pública /sitemap.xml (não por /home/sitemap).
+        if ($this->uri->uri_string() !== 'sitemap.xml') {
+            show_404();
+        }
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
+             . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n"
+             . "  <url>\n"
+             . '    <loc>' . SITE_URL_CANONICA . "</loc>\n"
+             . '    <lastmod>' . SITE_DATA_ATUALIZACAO . "</lastmod>\n"
+             . "  </url>\n"
+             . "</urlset>\n";
+
+        $this->output
+            ->set_content_type('application/xml', 'UTF-8')
+            ->set_output($xml);
+    }
+
+    /**
      * Recebe lead via AJAX (seção 9 - CTA final)
      */
     public function lead()
