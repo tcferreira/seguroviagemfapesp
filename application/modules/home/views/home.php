@@ -17,6 +17,9 @@
     <meta name="author" content="<?= htmlspecialchars($company->fantasy_name) ?>">
     <meta name="theme-color" content="#0D3F6F">
     <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="canonical" href="<?= SITE_URL_CANONICA ?>">
     <?= banner_preload(!empty($banners) ? $banners[0] : null) ?>
 
