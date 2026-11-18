@@ -25,7 +25,7 @@
     <meta property="og:description" content="<?= htmlspecialchars($company->meta_description) ?>">
     <meta property="og:url" content="<?= SITE_URL_CANONICA ?>">
     <meta property="og:site_name" content="SEGURO VIAGEM FAPESP">
-    <meta property="og:image" content="<?= base_url('assets/img/bolsista-fapesp-seguro-viagem-og.jpg') ?>">
+    <meta property="og:image" content="<?= SITE_URL_CANONICA ?>assets/img/bolsista-fapesp-seguro-viagem-og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= htmlspecialchars($company->meta_title) ?>">
     <meta name="twitter:description" content="<?= htmlspecialchars($company->meta_description) ?>">
-    <meta name="twitter:image" content="<?= base_url('assets/img/bolsista-fapesp-seguro-viagem-og.jpg') ?>">
+    <meta name="twitter:image" content="<?= SITE_URL_CANONICA ?>assets/img/bolsista-fapesp-seguro-viagem-og.jpg">
 
     <!-- Schema JSON-LD: WebSite (Google Site Name) -->
     <script type="application/ld+json">
@@ -42,7 +42,7 @@
         "@type": "WebSite",
         "name": "SEGURO VIAGEM FAPESP",
         "alternateName": "Seguro Viagem FAPESP",
-        "url": "<?= base_url() ?>"
+        "url": "<?= SITE_URL_CANONICA ?>"
     }
     </script>
 
@@ -923,11 +923,11 @@
     {
         "@context": "https://schema.org",
         "@type": ["InsuranceAgency", "LocalBusiness"],
-        "@id": "<?= base_url() ?>#organization",
+        "@id": "<?= SITE_URL_CANONICA ?>#organization",
         "name": "<?= htmlspecialchars($company->fantasy_name) ?>",
-        "url": "<?= base_url('seguro-viagem-fapesp') ?>",
-        "logo": "<?= base_url('assets/img/logos/otripulante.png') ?>",
-        "image": "<?= base_url('assets/img/bolsista-fapesp-seguro-viagem-og.jpg') ?>",
+        "url": "<?= SITE_URL_CANONICA ?>",
+        "logo": "<?= SITE_URL_CANONICA ?>assets/img/logos/otripulante.png",
+        "image": "<?= SITE_URL_CANONICA ?>assets/img/bolsista-fapesp-seguro-viagem-og.jpg",
         "description": "<?= htmlspecialchars($company->meta_description) ?>",
         "address": {
             "@type": "PostalAddress",
