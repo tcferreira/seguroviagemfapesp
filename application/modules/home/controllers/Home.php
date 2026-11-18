@@ -17,7 +17,7 @@ class Home extends MY_Controller
         $data['company'] = $this->company;
 
         // S1 - Hero / Banners
-        $data['banners'] = $this->db->where('status', 1)->order_by('order_by', 'ASC')->get('app_banners')->result();
+        $data['banners'] = $this->db->where('status', 1)->order_by('order_by', 'ASC')->order_by('id', 'ASC')->get('app_banners')->result();
 
         // S2 - Números de Autoridade
         $data['autoridade'] = $this->db->where('status', 1)->order_by('order_by', 'ASC')->get('app_autoridade')->result();
@@ -32,7 +32,7 @@ class Home extends MY_Controller
         $data['depoimentos'] = $this->db->where('status', 1)->order_by('order_by', 'ASC')->get('app_depoimentos')->result();
 
         // S8 - FAQ
-        $data['faq'] = $this->db->where('status', 1)->order_by('order_by', 'ASC')->get('app_faq')->result();
+        $data['faq'] = $this->db->where('status', 1)->order_by('order_by', 'ASC')->order_by('id', 'ASC')->get('app_faq')->result();
 
         // WhatsApp
         $whatsapp = isset($data['configs']['whatsapp_numero']) ? $data['configs']['whatsapp_numero'] : '';
