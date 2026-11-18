@@ -39,15 +39,10 @@
     <meta name="twitter:description" content="<?= htmlspecialchars($company->meta_description) ?>">
     <meta name="twitter:image" content="<?= SITE_URL_CANONICA ?>assets/img/bolsista-fapesp-seguro-viagem-og.jpg">
 
-    <!-- Schema JSON-LD: WebSite (Google Site Name) -->
+    <!-- Dados estruturados: um único JSON-LD (@graph), gerado em Home::jsonld() -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "SEGURO VIAGEM FAPESP",
-        "alternateName": "Seguro Viagem FAPESP",
-        "url": "<?= SITE_URL_CANONICA ?>"
-    }
+<?= $jsonld ?>
+
     </script>
 
     <!-- Preconnect -->
@@ -924,87 +919,6 @@
     <?php if (!empty($company->facebook_pixel)): ?>
     <!-- Facebook Pixel -->
     <?= $company->facebook_pixel ?>
-    <?php endif; ?>
-    <!-- Schema JSON-LD: InsuranceAgency + LocalBusiness -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": ["InsuranceAgency", "LocalBusiness"],
-        "@id": "<?= SITE_URL_CANONICA ?>#organization",
-        "name": "<?= htmlspecialchars($company->fantasy_name) ?>",
-        "url": "<?= SITE_URL_CANONICA ?>",
-        "logo": "<?= SITE_URL_CANONICA ?>assets/img/logos/otripulante.png",
-        "image": "<?= SITE_URL_CANONICA ?>assets/img/bolsista-fapesp-seguro-viagem-og.jpg",
-        "description": "<?= htmlspecialchars($company->meta_description) ?>",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "<?= htmlspecialchars($company->city) ?>",
-            "addressRegion": "<?= htmlspecialchars($company->state) ?>",
-            "addressCountry": "BR"
-        },
-        <?php if (!empty($company->phone)): ?>"telephone": "<?= htmlspecialchars($company->phone) ?>",<?php elseif (!empty($configs['telefone_contato'])): ?>"telephone": "<?= htmlspecialchars($configs['telefone_contato']) ?>",<?php endif; ?>
-        <?php if (!empty($configs['email_contato'])): ?>"email": "<?= htmlspecialchars($configs['email_contato']) ?>",<?php endif; ?>
-        "priceRange": "$$",
-        "areaServed": {
-            "@type": "Country",
-            "name": "BR"
-        },
-        "knowsAbout": ["Seguro Viagem FAPESP", "Seguro Viagem Bolsista", "BEPE", "BPE", "Seguro Viagem Internacional", "Prestação de Contas FAPESP"],
-        "sameAs": [],
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-            "opens": "09:00",
-            "closes": "18:00"
-        }
-    }
-    </script>
-
-    <!-- Schema JSON-LD: FAQPage -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            <?php foreach ($faq as $i => $f): ?>
-            {
-                "@type": "Question",
-                "name": "<?= htmlspecialchars($f->pergunta) ?>",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "<?= htmlspecialchars($f->resposta) ?>"
-                }
-            }<?= ($i < count($faq) - 1) ? ',' : '' ?>
-            <?php endforeach; ?>
-        ]
-    }
-    </script>
-
-    <?php if (!empty($depoimentos)): ?>
-    <!-- Schema JSON-LD: AggregateRating -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "<?= htmlspecialchars($company->fantasy_name) ?>",
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "reviewCount": "<?= count($depoimentos) ?>",
-            "bestRating": "5"
-        },
-        "review": [
-            <?php foreach ($depoimentos as $i => $d): ?>
-            {
-                "@type": "Review",
-                "author": {"@type": "Person", "name": "<?= htmlspecialchars($d->nome) ?>"},
-                "reviewRating": {"@type": "Rating", "ratingValue": "<?= $d->nota ?>"},
-                "reviewBody": "<?= htmlspecialchars($d->texto) ?>"
-            }<?= ($i < count($depoimentos) - 1) ? ',' : '' ?>
-            <?php endforeach; ?>
-        ]
-    }
-    </script>
     <?php endif; ?>
 </head>
 <body>

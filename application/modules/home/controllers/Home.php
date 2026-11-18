@@ -39,6 +39,8 @@ class Home extends MY_Controller
         $msg = isset($data['configs']['whatsapp_mensagem']) ? $data['configs']['whatsapp_mensagem'] : 'Olá, tenho uma bolsa FAPESP e preciso de orientação sobre o seguro viagem';
         $data['whatsapp_link'] = 'https://wa.me/' . preg_replace('/\D/', '', $whatsapp) . '?text=' . urlencode($msg);
 
+        $data['jsonld'] = $this->jsonld($data['company'], $data['faq']);
+
         $this->load->helper(['banner', 'imagem']);
         $this->load->view('home', $data);
 
@@ -50,6 +52,90 @@ class Home extends MY_Controller
         if ($minutos > 0 && $this->config->item('base_url') === SITE_URL_CANONICA) {
             $this->output->cache($minutos);
         }
+    }
+
+    /**
+     * JSON-LD único (@graph): WebSite, InsuranceAgency, Person (autor), WebPage
+     * e FAQPage. O FAQPage é gerado das mesmas linhas de app_faq que o FAQ
+     * visível, então perguntas e respostas são sempre idênticas.
+     * Sem AggregateRating/Review: avaliações do próprio site são self-serving.
+     */
+    private function jsonld($company, array $faq)
+    {
+        $url = SITE_URL_CANONICA;
+
+        $perguntas = [];
+        foreach ($faq as $f) {
+            $perguntas[] = [
+                '@type'          => 'Question',
+                'name'           => $f->pergunta,
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f->resposta],
+            ];
+        }
+
+        $grafo = [
+            '@context' => 'https://schema.org',
+            '@graph'   => [
+                [
+                    '@type'      => 'WebSite',
+                    '@id'        => $url . '#website',
+                    'url'        => $url,
+                    'name'       => 'Seguro Viagem FAPESP',
+                    'inLanguage' => 'pt-BR',
+                    'publisher'  => ['@id' => $url . '#org'],
+                ],
+                [
+                    '@type'       => 'InsuranceAgency',
+                    '@id'         => $url . '#org',
+                    'name'        => 'Otripulante Seguro Viagem',
+                    'url'         => 'https://otripulante.com/',
+                    'logo'        => $url . 'assets/img/logos/otripulante.png',
+                    'foundingDate' => '2011',
+                    'telephone'   => '+55-51-98300-2290',
+                    'address'     => [
+                        '@type'           => 'PostalAddress',
+                        'streetAddress'   => 'Rod. José Carlos Daux, 4150 – ACATE, salas 1-2 – Saco Grande',
+                        'addressLocality' => 'Florianópolis',
+                        'addressRegion'   => 'SC',
+                        'postalCode'      => '88032-005',
+                        'addressCountry'  => 'BR',
+                    ],
+                    'areaServed'  => 'BR',
+                    'sameAs'      => [
+                        'https://otripulante.com/',
+                        'https://www.instagram.com/otripulanteviagens/',
+                        'https://g.page/r/CVhaaldE_dqbEBM',
+                    ],
+                ],
+                [
+                    '@type'     => 'Person',
+                    '@id'       => $url . '#autor',
+                    'name'      => 'Nicolas Ramos de Aguiar',
+                    'jobTitle'  => 'Corretor de Seguros – SUSEP 10.2051752.1',
+                    'worksFor'  => ['@id' => $url . '#org'],
+                ],
+                [
+                    '@type'        => 'WebPage',
+                    '@id'          => $url . '#webpage',
+                    'url'          => $url,
+                    'name'         => $company->meta_title,
+                    'isPartOf'     => ['@id' => $url . '#website'],
+                    'about'        => ['@id' => $url . '#org'],
+                    'author'       => ['@id' => $url . '#autor'],
+                    'reviewedBy'   => ['@id' => $url . '#autor'],
+                    'dateModified' => SITE_DATA_ATUALIZACAO,
+                    'inLanguage'   => 'pt-BR',
+                ],
+                [
+                    '@type'      => 'FAQPage',
+                    '@id'        => $url . '#faq',
+                    'mainEntity' => $perguntas,
+                ],
+            ],
+        ];
+
+        // JSON_HEX_TAG: impede que "</script>" em algum texto feche a tag.
+        return json_encode($grafo, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
     }
 
     /**
