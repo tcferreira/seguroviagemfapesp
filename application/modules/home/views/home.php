@@ -645,6 +645,42 @@
         }
 
         /* =========================================
+           CHECKLIST DO BOLSISTA
+        ========================================= */
+        .checklist-bolsista {
+            list-style: none;
+            counter-reset: passo;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .checklist-bolsista li {
+            counter-increment: passo;
+            position: relative;
+            padding: 14px 0 14px 56px;
+            border-bottom: 1px solid var(--cinza-borda);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+        .checklist-bolsista li:last-child { border-bottom: none; }
+        .checklist-bolsista li::before {
+            content: counter(passo);
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--azul-medio);
+            color: var(--branco);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .checklist-bolsista strong { color: var(--azul-escuro); }
+
+        /* =========================================
            S6 - PROCESSO 3 ETAPAS
         ========================================= */
         .etapas-grid {
@@ -1393,6 +1429,24 @@
         </div>
     </section>
     <?php endif; ?>
+
+    <!-- ================================================
+         CHECKLIST DO BOLSISTA
+    ================================================ -->
+    <section class="section<?= $fundo() ?>" id="checklist">
+        <div class="container">
+            <h2 class="section-title fade-up">Checklist do bolsista: do seguro à prestação de contas</h2>
+            <ol class="checklist-bolsista fade-up" role="list">
+                <li><strong>Bolsa aprovada:</strong> separe o número do processo FAPESP, as datas de ida e volta e o país de destino.</li>
+                <li>Contrate o seguro com cobertura do dia do embarque até o dia do retorno ao Brasil, sem lacunas.</li>
+                <li><strong>Confira a apólice:</strong> nome do bolsista, vigência, despesas médicas e hospitalares, repatriação sanitária e funerária e, na Europa, cobertura mínima de €30.000 (Schengen).</li>
+                <li><strong>Confira o recibo:</strong> valor discriminado e número do processo FAPESP.</li>
+                <li>Solicite e comprove o valor no SAGe.</li>
+                <li><strong>Vai prorrogar a estadia?</strong> Faça o endosso do seguro antes do fim da vigência e envie o novo comprovante.</li>
+                <li>Na volta, revise a documentação e envie a prestação de contas.</li>
+            </ol>
+        </div>
+    </section>
 
     <!-- ================================================
          S6 - PROCESSO EM 3 ETAPAS
