@@ -32,6 +32,10 @@ defined('EXIT__AUTO_MAX')      or define('EXIT__AUTO_MAX', 125);
 defined('SITE_NAME') or define('SITE_NAME', get_environment('SITE_NAME') ? get_environment('SITE_NAME') : 'Seguro Viagem FAPESP');
 defined('DS')        or define('DS', DIRECTORY_SEPARATOR);
 
+// URL canônica da home (HTTPS, sem www). Usada em canonical, og:url, JSON-LD e
+// sitemap. Fixa de propósito: nunca deve variar com o host do acesso.
+defined('SITE_URL_CANONICA') or define('SITE_URL_CANONICA', 'https://seguroviagemfapesp.com/');
+
 if (!defined('PATH_TO_MODEL')) {
     define('PATH_TO_MODEL', realpath(dirname(FCPATH) . '/admin/modules') ? realpath(dirname(FCPATH) . '/admin/modules') . DS : dirname(FCPATH) . DS . 'admin' . DS . 'modules' . DS);
 }

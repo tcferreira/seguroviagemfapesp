@@ -17,13 +17,13 @@
     <meta name="author" content="<?= htmlspecialchars($company->fantasy_name) ?>">
     <meta name="theme-color" content="#0D3F6F">
     <meta name="format-detection" content="telephone=no">
-    <link rel="canonical" href="<?= base_url('seguro-viagem-fapesp') ?>">
+    <link rel="canonical" href="<?= SITE_URL_CANONICA ?>">
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= htmlspecialchars($company->meta_title) ?>">
     <meta property="og:description" content="<?= htmlspecialchars($company->meta_description) ?>">
-    <meta property="og:url" content="<?= base_url('seguro-viagem-fapesp') ?>">
+    <meta property="og:url" content="<?= SITE_URL_CANONICA ?>">
     <meta property="og:site_name" content="SEGURO VIAGEM FAPESP">
     <meta property="og:image" content="<?= base_url('assets/img/bolsista-fapesp-seguro-viagem-og.jpg') ?>">
     <meta property="og:image:width" content="1200">
