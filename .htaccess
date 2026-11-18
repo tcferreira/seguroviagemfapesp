@@ -1,5 +1,11 @@
 Options -Indexes
 
+# Formatos de imagem modernos (nem todo Apache/cPanel já declara)
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType image/webp .webp
+</IfModule>
+
 RewriteEngine On
 
 # ------------------------------------------------------------------

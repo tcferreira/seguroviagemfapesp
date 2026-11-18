@@ -18,6 +18,7 @@
     <meta name="theme-color" content="#0D3F6F">
     <meta name="format-detection" content="telephone=no">
     <link rel="canonical" href="<?= SITE_URL_CANONICA ?>">
+    <?= banner_preload(!empty($banners) ? $banners[0] : null) ?>
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
@@ -54,11 +55,14 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="https://wa.me">
 
-    <!-- Fonts: Inter (blueprint spec) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Fonte Inter e Font Awesome sem bloquear a renderização (LCP):
+         carregam como "print" e passam a "all" quando chegam. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </noscript>
 
     <!-- CSS inline para performance (< 3s carregamento) -->
     <style>
@@ -1034,6 +1038,7 @@
     <!-- ================================================
          S1 - HERO
     ================================================ -->
+    <?php $alt_banner_principal = 'Bolsista FAPESP com seguro viagem para estudos no exterior'; ?>
     <section class="hero" id="hero">
         <div class="container">
             <?php if (!empty($banners) && count($banners) > 1): ?>
@@ -1043,7 +1048,7 @@
                 <div class="hero-slide<?= $i === 0 ? ' active' : '' ?>" data-slide="<?= $i ?>">
                     <div class="hero-row">
                         <div class="hero-col-text">
-                            <div class="hero-content fade-up">
+                            <div class="hero-content">
                                 <?php if ($i === 0): ?>
                                 <h1 aria-label="<?= htmlspecialchars($banner->title) ?>">
                                     <?= htmlspecialchars($banner->title) ?>
@@ -1072,13 +1077,8 @@
                             </div>
                         </div>
                         <?php if (!empty($banner->image)): ?>
-                        <div class="hero-col-image fade-up">
-                            <picture>
-                                <?php if (!empty($banner->image_mobile)): ?>
-                                <source media="(max-width: 768px)" srcset="<?= base_url('userfiles/banners/' . $banner->image_mobile) ?>">
-                                <?php endif; ?>
-                                <img src="<?= base_url('userfiles/banners/' . $banner->image) ?>" alt="<?= htmlspecialchars($banner->title) ?>" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>">
-                            </picture>
+                        <div class="hero-col-image">
+                            <?= banner_picture($banner, $i === 0 ? $alt_banner_principal : $banner->title, $i === 0) ?>
                         </div>
                         <?php endif; ?>
                     </div>
@@ -1095,7 +1095,7 @@
             <?php $banner = !empty($banners) ? $banners[0] : null; ?>
             <div class="hero-row">
                 <div class="hero-col-text">
-                    <div class="hero-content fade-up">
+                    <div class="hero-content">
                         <h1 aria-label="Seguro Viagem Obrigatório Bolsista FAPESP">
                             <?= $banner ? htmlspecialchars($banner->title) : (isset($configs['hero_titulo']) ? htmlspecialchars($configs['hero_titulo']) : 'Seguro Viagem FAPESP') ?>
                         </h1>
@@ -1118,13 +1118,8 @@
                     </div>
                 </div>
                 <?php if ($banner && !empty($banner->image)): ?>
-                <div class="hero-col-image fade-up">
-                    <picture>
-                        <?php if (!empty($banner->image_mobile)): ?>
-                        <source media="(max-width: 768px)" srcset="<?= base_url('userfiles/banners/' . $banner->image_mobile) ?>">
-                        <?php endif; ?>
-                        <img src="<?= base_url('userfiles/banners/' . $banner->image) ?>" alt="<?= htmlspecialchars($banner->title) ?>" loading="eager">
-                    </picture>
+                <div class="hero-col-image">
+                    <?= banner_picture($banner, $alt_banner_principal, true) ?>
                 </div>
                 <?php endif; ?>
             </div>
