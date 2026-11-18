@@ -6,6 +6,29 @@ Options -Indexes
     AddType image/webp .webp
 </IfModule>
 
+# ------------------------------------------------------------------
+# Compressão de HTML, CSS, JS, XML e JSON.
+# gzip para todos; brotli só se o servidor tiver mod_brotli (com os dois
+# ativos o Apache prefere gzip quando o navegador aceita ambos).
+# ------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json image/svg+xml
+</IfModule>
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json application/ld+json image/svg+xml
+</IfModule>
+
+# ------------------------------------------------------------------
+# Cache longo para arquivos estáticos de /assets e /userfiles.
+# Arquivos com nome fixo são referenciados com ?v=<data de modificação>
+# (helper asset_url) e as variantes do banner levam o hash no nome.
+# ------------------------------------------------------------------
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/(assets|userfiles)/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
+
 RewriteEngine On
 
 # ------------------------------------------------------------------

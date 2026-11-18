@@ -41,6 +41,15 @@ class Home extends MY_Controller
 
         $this->load->helper(['banner', 'imagem']);
         $this->load->view('home', $data);
+
+        // Cache de página (HTML servido como estático pelo CodeIgniter).
+        // Só no domínio de produção; o admin apaga o cache a cada POST
+        // (admin/hooks/LimparCacheSite.php). CACHE_PAGINA_MINUTOS=0 desliga.
+        $minutos = get_environment('CACHE_PAGINA_MINUTOS');
+        $minutos = ($minutos === false) ? 60 : (int) $minutos;
+        if ($minutos > 0 && $this->config->item('base_url') === SITE_URL_CANONICA) {
+            $this->output->cache($minutos);
+        }
     }
 
     /**
