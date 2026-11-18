@@ -556,6 +556,7 @@
         .texto-secao p { margin-bottom: 16px; }
         .texto-secao strong { color: var(--azul-escuro); }
         .texto-secao a,
+        .section-desc a,
         .requisitos-texto a,
         .valores-fonte a {
             color: var(--azul-medio);
@@ -1512,8 +1513,15 @@
     <?php if (!empty($depoimentos)): ?>
     <section class="section<?= $fundo() ?>" id="depoimentos">
         <div class="container">
-            <h2 class="section-title fade-up">O que dizem os bolsistas que confiam em nós</h2>
-            <p class="section-desc fade-up">Depoimentos reais de pesquisadores que tiveram suas prestações de contas aprovadas de primeira.</p>
+            <?php
+            // Título, subtítulo e link editáveis em Configurações (grupo "depoimentos")
+            $dep_titulo     = !empty($configs['depoimentos_titulo']) ? $configs['depoimentos_titulo'] : 'O que estão falando sobre Otripulante';
+            $dep_subtitulo  = !empty($configs['depoimentos_subtitulo']) ? $configs['depoimentos_subtitulo'] : 'Depoimentos reais feitos por nossos clientes no Google Review,';
+            $dep_link_texto = !empty($configs['depoimentos_link_texto']) ? $configs['depoimentos_link_texto'] : 'clique aqui e acesse todas as avaliações';
+            $dep_link_url   = !empty($configs['depoimentos_link_url']) ? $configs['depoimentos_link_url'] : 'https://maps.app.goo.gl/CFDhEiTQWvJyeTtD9';
+            ?>
+            <h2 class="section-title fade-up"><?= htmlspecialchars($dep_titulo) ?></h2>
+            <p class="section-desc fade-up"><?= htmlspecialchars(trim($dep_subtitulo)) ?> <a href="<?= htmlspecialchars($dep_link_url) ?>" target="_blank" rel="noopener"><?= htmlspecialchars(trim($dep_link_texto)) ?></a>.</p>
 
             <div class="depoimentos-grid">
                 <?php foreach ($depoimentos as $dep): ?>
@@ -1526,14 +1534,12 @@
                     <p class="depoimento-texto">"<?= htmlspecialchars($dep->texto) ?>"</p>
                     <div class="depoimento-autor">
                         <?php if (!empty($dep->image)): ?>
-                        <img src="<?= asset_url('userfiles/depoimentos/' . $dep->image) ?>" alt="<?= htmlspecialchars($dep->nome) ?>"<?= img_dimensoes('userfiles/depoimentos/' . $dep->image) ?> class="depoimento-foto" loading="lazy" decoding="async">
+                        <img src="<?= asset_url('userfiles/depoimentos/' . $dep->image) ?>" alt="<?= htmlspecialchars(trim($dep->nome)) ?>"<?= img_dimensoes('userfiles/depoimentos/' . $dep->image) ?> class="depoimento-foto" loading="lazy" decoding="async">
                         <?php endif; ?>
-                        <strong><?= htmlspecialchars($dep->nome) ?></strong>
-                        <span>
-                            <?= htmlspecialchars($dep->modalidade) ?>
-                            <?= !empty($dep->universidade) ? ' — ' . htmlspecialchars($dep->universidade) : '' ?>
-                            <?= !empty($dep->pais) ? ', ' . htmlspecialchars($dep->pais) : '' ?>
-                        </span>
+                        <strong><?= htmlspecialchars(trim($dep->nome)) ?></strong>
+                        <span><?= htmlspecialchars(trim($dep->modalidade))
+                            . (trim($dep->universidade) !== '' ? ' — ' . htmlspecialchars(trim($dep->universidade)) : '')
+                            . (trim($dep->pais) !== '' ? ', ' . htmlspecialchars(trim($dep->pais)) : '') ?></span>
                     </div>
                 </div>
                 <?php endforeach; ?>
