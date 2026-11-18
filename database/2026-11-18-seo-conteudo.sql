@@ -130,3 +130,14 @@ SELECT novas.pergunta, novas.resposta, 1, novas.ordem
                'As exigências de cobertura são as mesmas. O que muda é o período de vigência e, por consequência, o valor máximo de reembolso.'
        ) AS novas
  WHERE @c11_aplicado = 0;
+
+-- ---------------------------------------------------------------------
+-- C13 – Densidade de termos: "seguro viagem FAPESP" no 1º parágrafo da
+-- seção "O que a FAPESP Realmente Exige..." (os H2 e a descrição da seção
+-- de valores estão no template).
+-- ---------------------------------------------------------------------
+UPDATE app_configuracoes
+   SET valor = REPLACE(valor,
+       'Diferente de seguros turísticos comuns, o seguro para bolsistas FAPESP deve atender',
+       'Diferente de seguros turísticos comuns, o seguro viagem FAPESP deve atender')
+ WHERE chave = 'secao3_texto';

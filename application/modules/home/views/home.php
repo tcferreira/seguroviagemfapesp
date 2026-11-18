@@ -1228,7 +1228,7 @@
     <?php if (!empty($seguradoras)): ?>
     <section class="section<?= $fundo() ?>" id="seguradoras">
         <div class="container">
-            <h2 class="section-title fade-up">Seguradoras Parceiras dos Bolsistas</h2>
+            <h2 class="section-title fade-up">Seguradoras parceiras do seguro viagem FAPESP</h2>
             <p class="section-desc fade-up">Trabalhamos com as principais seguradoras de viagem do Brasil para oferecer a melhor cobertura ao melhor custo dentro do limite FAPESP.</p>
 
             <div class="seguradoras-grid fade-up">
@@ -1298,7 +1298,7 @@
                     <?= nl2br($configs['secao3_texto']) ?>
                     <?php else: ?>
                     <?php /* Mesmo texto de app_configuracoes.secao3_texto (database/2026-11-18-seo-conteudo.sql) */ ?>
-                    <p>A FAPESP exige a contratação de um seguro saúde internacional para todos os bolsistas e pesquisadores que se deslocam ao exterior com recursos da Fundação. Diferente de seguros turísticos comuns, o seguro para bolsistas FAPESP deve atender a critérios específicos que, se não cumpridos, podem comprometer a liberação de outras parcelas da bolsa ou a prestação de contas. O valor do seguro é solicitado e comprovado pelo SAGe, o sistema de gestão da FAPESP.</p>
+                    <p>A FAPESP exige a contratação de um seguro saúde internacional para todos os bolsistas e pesquisadores que se deslocam ao exterior com recursos da Fundação. Diferente de seguros turísticos comuns, o seguro viagem FAPESP deve atender a critérios específicos que, se não cumpridos, podem comprometer a liberação de outras parcelas da bolsa ou a prestação de contas. O valor do seguro é solicitado e comprovado pelo SAGe, o sistema de gestão da FAPESP.</p>
 
                     <p>A vigência do seguro deve cobrir todo o período de permanência no exterior, do dia do embarque ao dia do retorno ao Brasil, sem lacunas. As coberturas essenciais incluem assistência médica e hospitalar por acidente ou doença, repatriação sanitária e funerária, e traslado médico — requisitos que vão além de um seguro turístico convencional.</p>
 
@@ -1381,7 +1381,7 @@
     <section class="section<?= $fundo() ?>" id="valores">
         <div class="container">
             <h2 class="section-title fade-up">Quanto a FAPESP paga de seguro saúde em 2026</h2>
-            <p class="section-desc fade-up">Valores atualizados de reembolso do seguro viagem por modalidade de bolsa.</p>
+            <p class="section-desc fade-up">Valores atualizados do reembolso do seguro saúde FAPESP por modalidade de bolsa.</p>
 
             <?php if (!empty($valores)): ?>
             <div class="valores-table-wrapper fade-up">
@@ -1538,7 +1538,7 @@
     <?php if (!empty($faq)): ?>
     <section class="section<?= $fundo() ?>" id="faq">
         <div class="container">
-            <h2 class="section-title fade-up">Dúvidas Frequentes dos Bolsistas</h2>
+            <h2 class="section-title fade-up">Dúvidas frequentes sobre o seguro viagem FAPESP</h2>
             <p class="section-desc fade-up">Respostas para as perguntas mais comuns sobre o seguro viagem obrigatório da FAPESP.</p>
 
             <div class="faq-list">
