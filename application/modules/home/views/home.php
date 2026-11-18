@@ -1578,13 +1578,12 @@
             <form class="cta-email-form fade-up" id="leadForm">
                 <input type="text" name="nome" placeholder="Seu nome" required>
                 <input type="email" name="email" placeholder="Seu melhor e-mail" required>
-                <select name="modalidade_bolsa">
+                <select name="modalidade_bolsa" aria-label="Modalidade da bolsa">
                     <option value="">Modalidade da bolsa</option>
-                    <option value="BEPE - IC">BEPE - Iniciação Científica</option>
-                    <option value="BEPE - Mestrado">BEPE - Mestrado</option>
-                    <option value="BEPE - Doutorado">BEPE - Doutorado</option>
-                    <option value="BEPE - Pós-Doutorado">BEPE - Pós-Doutorado</option>
-                    <option value="BPE">BPE - Pesquisa no Exterior</option>
+                    <option value="BEPE - Doutorado / Doutorado Direto">BEPE – Doutorado / Doutorado Direto</option>
+                    <option value="BEPE - Pós-Doutorado">BEPE – Pós-Doutorado</option>
+                    <option value="BEPE - IC ou Mestrado (chamada específica)">BEPE – IC ou Mestrado (chamada específica)</option>
+                    <option value="BPE">BPE – Pesquisa no Exterior</option>
                     <option value="Reunião Científica">Reunião Científica</option>
                     <option value="Outra">Outra</option>
                 </select>
