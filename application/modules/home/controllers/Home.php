@@ -39,7 +39,7 @@ class Home extends MY_Controller
         $msg = isset($data['configs']['whatsapp_mensagem']) ? $data['configs']['whatsapp_mensagem'] : 'Olá, tenho uma bolsa FAPESP e preciso de orientação sobre o seguro viagem';
         $data['whatsapp_link'] = 'https://wa.me/' . preg_replace('/\D/', '', $whatsapp) . '?text=' . urlencode($msg);
 
-        $this->load->helper('banner');
+        $this->load->helper(['banner', 'imagem']);
         $this->load->view('home', $data);
     }
 

@@ -1133,11 +1133,11 @@
     <div class="credibility-bar">
         <div class="container">
             <div class="credibility-logos fade-up">
-                <img src="<?= base_url('assets/img/logos/fapesp-logo.png') ?>" alt="FAPESP - Fundação de Amparo à Pesquisa" title="Seguro para Bolsistas FAPESP" width="1000" height="336" loading="lazy">
+                <img src="<?= base_url('assets/img/logos/fapesp-logo.webp') ?>" alt="FAPESP - Fundação de Amparo à Pesquisa" title="Seguro para Bolsistas FAPESP" width="286" height="96" loading="lazy" decoding="async">
                 <span class="credibility-sep"></span>
-                <img src="<?= base_url('assets/img/logos/otripulante.png') ?>" alt="Otripulante Seguro Viagem" title="Otripulante Seguro Viagem" width="200" height="104" loading="lazy">
+                <img src="<?= base_url('assets/img/logos/otripulante.webp') ?>" alt="Otripulante Seguro Viagem" title="Otripulante Seguro Viagem" width="185" height="96" loading="lazy" decoding="async">
                 <span class="credibility-sep"></span>
-                <img src="<?= base_url('assets/img/logos/susep.png') ?>" alt="SUSEP - Superintendência de Seguros Privados" title="Corretor licenciado SUSEP" width="200" height="90" loading="lazy">
+                <img src="<?= base_url('assets/img/logos/susep.webp') ?>" alt="SUSEP - Superintendência de Seguros Privados" title="Corretor licenciado SUSEP" width="200" height="90" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -1178,7 +1178,7 @@
                 <?php foreach ($seguradoras as $seg): ?>
                 <a href="<?= !empty($seg->link) ? htmlspecialchars($seg->link) : '#' ?>" target="_blank" rel="noopener noreferrer" class="seguradora-box" title="<?= htmlspecialchars($seg->nome) ?>">
                     <?php if (!empty($seg->image)): ?>
-                    <img src="<?= base_url('userfiles/seguradoras/' . $seg->image) ?>" alt="<?= htmlspecialchars($seg->nome) ?>" loading="lazy">
+                    <img src="<?= base_url('userfiles/seguradoras/' . $seg->image) ?>" alt="Logo <?= htmlspecialchars($seg->nome) ?>"<?= img_dimensoes('userfiles/seguradoras/' . $seg->image) ?> loading="lazy" decoding="async">
                     <?php else: ?>
                     <span style="font-weight:600;color:var(--azul-escuro);font-size:0.85rem;text-align:center;"><?= htmlspecialchars($seg->nome) ?></span>
                     <?php endif; ?>
@@ -1377,7 +1377,7 @@
                     <p class="depoimento-texto">"<?= htmlspecialchars($dep->texto) ?>"</p>
                     <div class="depoimento-autor">
                         <?php if (!empty($dep->image)): ?>
-                        <img src="<?= base_url('userfiles/depoimentos/' . $dep->image) ?>" alt="<?= htmlspecialchars($dep->nome) ?>" class="depoimento-foto" loading="lazy">
+                        <img src="<?= base_url('userfiles/depoimentos/' . $dep->image) ?>" alt="<?= htmlspecialchars($dep->nome) ?>"<?= img_dimensoes('userfiles/depoimentos/' . $dep->image) ?> class="depoimento-foto" loading="lazy" decoding="async">
                         <?php endif; ?>
                         <strong><?= htmlspecialchars($dep->nome) ?></strong>
                         <span>
