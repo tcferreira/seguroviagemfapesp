@@ -124,6 +124,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 24px;
             height: 72px;
         }
         .nav-logo {
@@ -163,6 +164,26 @@
         }
         .nav-cta:hover { background: #0b5c47; }
         .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--azul-escuro); cursor: pointer; }
+        @media (max-width: 1280px) {
+            .nav-links { gap: 14px; }
+            .nav-cta { padding: 10px 14px; }
+        }
+        /* Menu completo não cabe abaixo de 1100 px: vira hambúrguer */
+        @media (max-width: 1100px) {
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 20px 24px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            }
+        }
 
         /* =========================================
            BUTTONS
@@ -999,19 +1020,6 @@
             .cartao-grid { grid-template-columns: 1fr; }
             .etapas-grid { grid-template-columns: 1fr; gap: 20px; }
             .depoimentos-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-            .nav-toggle { display: block; }
-            .nav-links.active {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 72px;
-                left: 0;
-                right: 0;
-                background: #fff;
-                padding: 20px 24px;
-                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-            }
             .cta-final h2 { font-size: 1.6rem; }
             .section-title { font-size: 1.6rem; }
         }
@@ -1059,9 +1067,11 @@
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#requisitos">Requisitos</a></li>
                     <li><a href="#bepe-2026">BEPE 2026</a></li>
-                    <li><a href="#seguradoras">Seguradoras</a></li>
                     <li><a href="#valores">Valores 2026</a></li>
-                    <?php if (!empty($custo_real)): ?><li><a href="#custo-real">Custo real</a></li><?php endif; ?>
+                    <?php if (!empty($custo_real)): ?>
+                    <li><a href="#custo-real">Custo real</a></li>
+                    <?php endif; ?>
+                    <li><a href="#checklist">Checklist</a></li>
                     <li><a href="#processo">Como Funciona</a></li>
                     <li><a href="#depoimentos">Depoimentos</a></li>
                     <li><a href="#faq">FAQ</a></li>
