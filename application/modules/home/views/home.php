@@ -824,7 +824,7 @@
         .footer-disclaimer {
             margin-top: 8px;
             font-size: 0.75rem;
-            opacity: 0.5;
+            opacity: 0.75;
         }
 
         /* =========================================
@@ -1053,7 +1053,7 @@
                         <div class="hero-col-text">
                             <div class="hero-content">
                                 <?php if ($i === 0): ?>
-                                <h1 aria-label="<?= htmlspecialchars($banner->title) ?>">
+                                <h1>
                                     <?= htmlspecialchars($banner->title) ?>
                                 </h1>
                                 <?php else: ?>
@@ -1099,7 +1099,7 @@
             <div class="hero-row">
                 <div class="hero-col-text">
                     <div class="hero-content">
-                        <h1 aria-label="Seguro Viagem Obrigatório Bolsista FAPESP">
+                        <h1>
                             <?= $banner ? htmlspecialchars($banner->title) : (isset($configs['hero_titulo']) ? htmlspecialchars($configs['hero_titulo']) : 'Seguro Viagem FAPESP') ?>
                         </h1>
                         <p class="subtitle">
