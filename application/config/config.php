@@ -8,7 +8,14 @@ $projectName = get_environment("FCODE_SITE_NAME");
 $config['enable_profiler'] = false;
 $config['cssrefresh'] = false;
 
-$config['base_url'] = get_environment('BASE_URL') ? get_environment('BASE_URL') : '';
+// URL base. No domínio de produção é sempre o host canônico (HTTPS, sem www).
+// Em outros hosts (ambiente local) é detectada automaticamente, a menos que
+// BASE_URL esteja definida no .env.
+$config['base_url'] = get_environment('BASE_URL') ? get_environment('BASE_URL') : (
+    (empty($_SERVER['HTTP_HOST']) || preg_match('/^(www\.)?seguroviagemfapesp\.com(:\d+)?$/i', $_SERVER['HTTP_HOST']))
+        ? 'https://seguroviagemfapesp.com/'
+        : ''
+);
 $config['index_page'] = '';
 $config['uri_protocol'] = 'REQUEST_URI';
 $config['url_suffix'] = '';
