@@ -74,3 +74,23 @@ UPDATE app_configuracoes
        'no valor máximo de reembolso. <a href="#bepe-2026">Veja abaixo o que mudou na BEPE em 2026</a>. Contar com')
  WHERE chave = 'secao3_texto'
    AND valor NOT LIKE '%#bepe-2026%';
+
+-- ---------------------------------------------------------------------
+-- C10 – Credibilidade (seção "Por que confiar na nossa assessoria?")
+--   - card "100% de aprovação ... (0 apólices recusadas)" desativado
+--     (status = 0; para remover de vez, apague pelo admin)
+--   - "+10 anos" -> "Desde 2011"
+--   - "Corretores licenciados pela SUSEP" -> com o nº do registro
+-- ---------------------------------------------------------------------
+UPDATE app_autoridade
+   SET status = 0
+ WHERE numero = '100%' OR label LIKE '%apólices recusadas%';
+
+UPDATE app_autoridade SET numero = 'Desde 2011' WHERE numero = '+10 anos';
+
+UPDATE app_configuracoes
+   SET valor = REPLACE(REPLACE(valor,
+       'Corretores licenciados pela SUSEP', 'Corretores licenciados pela SUSEP (registro nº 10.2051752.1)'),
+       'corretores licenciados pela SUSEP', 'corretores licenciados pela SUSEP (registro nº 10.2051752.1)')
+ WHERE chave = 'pq_confiar_texto'
+   AND valor NOT LIKE '%10.2051752.1%';

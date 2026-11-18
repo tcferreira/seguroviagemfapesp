@@ -383,6 +383,12 @@
             box-shadow: var(--sombra);
             transition: transform 0.3s;
         }
+        .autoridade-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
         .autoridade-card:hover { transform: translateY(-4px); }
         .autoridade-card .numero {
             font-size: 2.8rem;
@@ -913,6 +919,19 @@
             font-size: 0.8rem;
             opacity: 0.6;
         }
+        .footer-empresa {
+            margin: 12px auto 0;
+            max-width: 820px;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.75);
+        }
+        .footer-perfis {
+            margin-top: 8px;
+            font-size: 0.8rem;
+        }
+        .footer-perfis a { margin: 0 10px; }
+        .footer-perfis a:hover { text-decoration: underline; }
         .footer-disclaimer {
             margin-top: 8px;
             font-size: 0.75rem;
@@ -974,7 +993,8 @@
             .hero .subtitle { font-size: 1.05rem; }
             .hero-row { flex-direction: column; gap: 32px; }
             .hero-col-image { flex: 0 0 auto; max-width: 100%; }
-            .autoridade-grid { grid-template-columns: 1fr; gap: 20px; }
+            .autoridade-grid,
+            .autoridade-grid-2 { grid-template-columns: 1fr; gap: 20px; }
             .requisitos-content { grid-template-columns: 1fr; }
             .cartao-grid { grid-template-columns: 1fr; }
             .etapas-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -1185,10 +1205,10 @@
     <section class="section<?= $fundo() ?>" id="autoridade">
         <div class="container">
             <h2 class="section-title fade-up"><?= isset($configs['pq_confiar']) ? htmlspecialchars($configs['pq_confiar']) : 'Por que confiar na nossa assessoria?' ?></h2>
-            <p class="section-desc fade-up"><?= isset($configs['pq_confiar_texto']) ? htmlspecialchars($configs['pq_confiar_texto']) : 'Não somos um comparador automático. Somos corretores licenciados pela SUSEP que conhecem o SAGe, o SCBA e os editais da FAPESP por dentro.' ?></p>
+            <p class="section-desc fade-up"><?= isset($configs['pq_confiar_texto']) ? htmlspecialchars($configs['pq_confiar_texto']) : 'Não somos um comparador automático. Somos corretores licenciados pela SUSEP (registro nº 10.2051752.1) que conhecem o SAGe, o SCBA e os editais da FAPESP por dentro.' ?></p>
 
             <?php if (!empty($autoridade)): ?>
-            <div class="autoridade-grid">
+            <div class="autoridade-grid<?= count($autoridade) === 2 ? ' autoridade-grid-2' : '' ?>">
                 <?php foreach ($autoridade as $item): ?>
                 <div class="autoridade-card fade-up">
                     <i class="fas <?= htmlspecialchars($item->icone) ?>"></i>
@@ -1596,6 +1616,11 @@
                 <?php endif; ?>
             </p>
             <?php endif; ?>
+            <p class="footer-empresa">Otripulante Seguro Viagem – Rod. José Carlos Daux, 4150 – ACATE, salas 1-2 – Saco Grande, Florianópolis – SC, 88032-005 – Corretor responsável: Nicolas Ramos de Aguiar, SUSEP 10.2051752.1</p>
+            <p class="footer-perfis">
+                <a href="https://www.instagram.com/otripulanteviagens/" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://g.page/r/CVhaaldE_dqbEBM" target="_blank" rel="noopener"><i class="fab fa-google" aria-hidden="true"></i> Perfil da Empresa no Google</a>
+            </p>
             <p class="footer-disclaimer">Este não é um site oficial da FAPESP. Site desenvolvido por <?= htmlspecialchars($company->fantasy_name) ?>.</p>
             <!-- <p style="margin-top:8px;font-size:0.75rem;opacity:0.5;"><a href="#" style="color:rgba(255,255,255,0.7);">Política de Privacidade</a></p> -->
         </div>
