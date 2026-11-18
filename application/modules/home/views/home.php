@@ -326,6 +326,20 @@
             color: var(--verde);
             font-size: 1.1rem;
         }
+        .hero-autoria {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin-top: 32px;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--cinza-texto);
+        }
+        .hero-autoria a {
+            color: var(--azul-medio);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
 
         /* =========================================
            SECTION BASE
@@ -1049,6 +1063,14 @@
                 <?php endif; ?>
             </div>
             <?php endif; ?>
+
+            <!-- Autoria e data de atualização (E-E-A-T) -->
+            <p class="hero-autoria">
+                Conteúdo revisado por Nicolas Ramos de Aguiar, corretor de seguros com
+                <a href="https://www2.susep.gov.br/safe/Corretores/pesquisa" target="_blank" rel="noopener">registro SUSEP nº 10.2051752.1</a>,
+                sócio da Otripulante Seguro Viagem. Atuo no turismo desde 2001 e atendo bolsistas FAPESP, CAPES e CNPq desde 2011.
+                Atualizado em <time datetime="<?= SITE_DATA_ATUALIZACAO ?>"><?= date('d/m/Y', strtotime(SITE_DATA_ATUALIZACAO)) ?></time>.
+            </p>
         </div>
     </section>
 
